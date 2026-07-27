@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>✝️ CAMINAR POR FE | Pastor Romel Tenorio M.</title>
+  <!-- Fuentes e íconos profesionales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f1c;
+      background-image: radial-gradient(circle at 20% 10%, #1e293b 1px, transparent 1px);
+      background-size: 40px 40px;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    /* Contenedor principal estilo "super pro" con vidrio y bordes dorados */
+    .pro-container {
+      max-width: 950px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(212, 175, 55, 0.2), 0 0 25px rgba(212, 175, 55, 0.3);
+      border-radius: 3rem 3rem 2.5rem 2.5rem;
+      padding: 2.8rem 2.5rem;
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 600px) {
+      .pro-container {
+        padding: 2rem 1.5rem;
+        border-radius: 2rem 2rem 1.8rem 1.8rem;
+      }
+    }
+
+    /* Cabecera con emblema 777 */
+    .premium-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      padding-bottom: 1.5rem;
+    }
+
+    .badge-777 {
+      background: linear-gradient(135deg, #b8860b 0%, #f3c623 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 2.6rem;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px #b8860b80;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .badge-777 i {
+      background: none;
+      -webkit-text-fill-color: #f3c623;
+      font-size: 2rem;
+      text-shadow: 0 0 10px #f3c623;
+    }
+
+    .scripture-ref {
+      background: rgba(255, 215, 0, 0.08);
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-style: italic;
+      font-weight: 500;
+      color: #fcd34d;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      font-size: 0.95rem;
+    }
+
+    /* Título principal */
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0.5rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      line-height: 1.2;
+    }
+
+    .main-title i {
+      color: #f3c623;
+      font-size: 2.4rem;
+      filter: drop-shadow(0 0 8px gold);
+    }
+
+    .verse-highlight {
+      background: linear-gradient(to right, #1e293b, #0f172a);
+      border-left: 5px solid #f3c623;
+      padding: 1.2rem 1.8rem;
+      border-radius: 16px;
+      margin: 1.8rem 0;
+      font-weight: 500;
+      font-size: 1.3rem;
+      color: #f1f5f9;
+      box-shadow: 0 10px 25px -10px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .verse-highlight i {
+      color: #fbbf24;
+      font-size: 1.8rem;
+    }
+
+    /* Secciones colapsables interactivas */
+    .faith-section {
+      margin: 2rem 0 1.5rem;
+    }
+
+    .collapsible {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 24px;
+      margin-bottom: 1.3rem;
+      overflow: hidden;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+    }
+
+    .collapsible:hover {
+      border-color: rgba(212, 175, 55, 0.7);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .collapsible-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.8rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.25rem;
+      background: rgba(15, 23, 42, 0.5);
+      color: #fcd34d;
+      letter-spacing: 0.3px;
+      transition: background 0.2s;
+    }
+
+    .collapsible-header i {
+      font-size: 1.5rem;
+      color: #fbbf24;
+      transition: transform 0.35s ease;
+    }
+
+    .collapsible.active .collapsible-header i {
+      transform: rotate(180deg);
+    }
+
+    .collapsible-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(9, 15, 26, 0.7);
+      padding: 0 1.8rem;
+      color: #cbd5e1;
+    }
+
+    .collapsible.active .collapsible-body {
+      max-height: 2000px;
+      padding: 1.4rem 1.8rem 1.8rem;
+    }
+
+    .collapsible-body p {
+      margin-bottom: 1rem;
+    }
+
+    .greek-word {
+      font-style: italic;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .icon-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .icon-list li {
+      margin: 0.6rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .icon-list i {
+      color: #fbbf24;
+      width: 1.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .prayer-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed #f3c623;
+      border-radius: 28px;
+      padding: 1.8rem;
+      margin: 2.2rem 0 1.5rem;
+      font-style: italic;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .prayer-box i {
+      color: #fbbf24;
+      margin: 0 0.2rem;
+    }
+
+    .signature {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.3);
+      border-radius: 50px;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(212,175,55,0.45);
+    }
+
+    .signature span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .interactive-btn {
+      background: transparent;
+      border: 1px solid #f3c623;
+      color: #f3c623;
+      padding: 0.5rem 1.4rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .interactive-btn:hover {
+      background: #f3c623;
+      color: #0f172a;
+      box-shadow: 0 0 20px #fbbf24;
+    }
+
+    .footer-note {
+      text-align: right;
+      margin-top: 1.2rem;
+      color: #94a3b8;
+    }
+
+    a {
+      color: #fcd34d;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="pro-container">
+    <!-- Encabezado 777 -->
+    <div class="premium-header">
+      <div class="badge-777">
+        <i class="fas fa-crown"></i> 777 <i class="fas fa-dove"></i>
+      </div>
+      <div class="scripture-ref">
+        <i class="fas fa-bible"></i> 2 Corintios 5:7
+      </div>
+    </div>
+
+    <div class="main-title">
+      <i class="fas fa-shoe-prints"></i> 📖CAMINAR POR FE
+    </div>
+    <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 0.2rem;">
+      ✝️ ¿Qué significa vivir por fe y no por vista?
+    </p>
+
+    <!-- Versículo clave interactivo (tooltip o resalte) -->
+    <div class="verse-highlight" id="mainVerse">
+      <i class="fas fa-quote-right"></i> 
+      <span>"Porque por fe andamos, no por vista." 📖 2 Corintios 5:7</span>
+      <i class="fas fa-heart" style="margin-left: auto; color: #e11d48;"></i>
+    </div>
+
+    <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">
+      Vivir por fe es uno de los llamados más profundos del evangelio. En un mundo que exige pruebas visibles, resultados inmediatos y seguridad humana, Dios nos invita a caminar confiando en Su carácter, Sus promesas y Su Palabra. La fe verdadera no ignora la realidad, sino que mira más allá de las circunstancias para descansar en la fidelidad del Señor.
+    </p>
+
+    <!-- Secciones interactivas colapsables -->
+    <div class="faith-section">
+      
+      <!-- I. Verdadera fe -->
+      <div class="collapsible">
+        <div class="collapsible-header">
+          <span><i class="fas fa-cross"></i> 📚 I. ¿Qué es la verdadera fe?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="collapsible-body">
+          <p><strong>"Es, pues, la fe la certeza de lo que se espera, la convicción de lo que no se ve."</strong> 📖 Hebreos 11:1</p>
+          <p>La fe bíblica no es optimismo humano. No es negar los problemas. No es decretar lo que queremos. Es creer que Dios siempre cumple Su voluntad perfecta.</p>
+          <p><span class="greek-word">📖 Exégesis:</span> En 2 Corintios 5:7, <span class="greek-word">πίστις (pístis)</span> significa confianza, fidelidad, convicción. "Andar" (<span class="greek-word">περιπατέω, peripatéō</span>) describe la manera habitual de vivir.</p>
+        </div>
+      </div>
+
+      <!-- II. Vivir por vista o por fe -->
+      <div class="collapsible">
+        <div class="collapsible-header">
+          <span><i class="fas fa-eye"></i> 📚 II. Vivir por vista o vivir por fe</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="collapsible-body">
+          <p><strong>Cuando vivimos por vista...</strong></p>
+          <ul class="icon-list">
+            <li><i class="fas fa-times-circle"></i> Dependemos de las circunstancias.</li>
+            <li><i class="fas fa-times-circle"></i> Nuestra paz cambia según las noticias.</li>
+            <li><i class="fas fa-times-circle"></i> Nos gobierna el miedo.</li>
+          </ul>
+          <p><strong>Cuando vivimos por fe...</strong></p>
+          <ul class="icon-list">
+            <li><i class="fas fa-check-circle"></i> Descansamos en las promesas de Dios.</li>
+            <li><i class="fas fa-check-circle"></i> Permanecemos firmes aunque no entendamos.</li>
+            <li><i class="fas fa-check-circle"></i> Sabemos que Dios sigue obrando.</li>
+          </ul>
+          <p>📖 Isaías 55:8-9</p>
+        </div>
+      </div>
+
+      <!-- III. Fe persevera -->
+      <div class="collapsible">
+        <div class="collapsible-header">
+          <span><i class="fas fa-mountain"></i> 📚 III. La fe persevera porque conoce a Dios</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="collapsible-body">
+          <p>📖 1 Pedro 1:6-7 "Para que sometida a prueba vuestra fe... sea hallada en alabanza..."</p>
+          <p><strong>Abraham:</strong> "No dudó, por incredulidad, de la promesa de Dios, sino que se fortaleció en fe." 📖 Romanos 4:20-21</p>
+        </div>
+      </div>
+
+      <!-- IV. Cristo fundamento -->
+      <div class="collapsible">
+        <div class="collapsible-header">
+          <span><i class="fas fa-crown-of-thorns"></i> 📚 IV. Cristo: el fundamento de nuestra fe</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="collapsible-body">
+          <p>"Puestos los ojos en Jesús, el autor y consumador de la fe." 📖 Hebreos 12:2</p>
+          <p>En Getsemaní: "No se haga mi voluntad, sino la tuya." 📖 Lucas 22:42</p>
+          <p>La cruz parecía derrota, pero Dios cumplió el plan eterno. 📖 Romanos 8:28</p>
+        </div>
+      </div>
+
+      <!-- V. Fortalecer la fe -->
+      <div class="collapsible">
+        <div class="collapsible-header">
+          <span><i class="fas fa-pray"></i> 📚 V. ¿Cómo fortalecer una fe que persevera?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="collapsible-body">
+          <p>🙏 1. Alimentándonos de la Palabra (Romanos 10:17)</p>
+          <p>🙏 2. Permaneciendo en oración (Filipenses 4:6-7)</p>
+          <p>🙏 3. Recordando la fidelidad de Dios (Salmo 103:2)</p>
+          <p>🙏 4. Perseverando en pruebas (Santiago 1:12)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aplicaciones interactivas con botón -->
+    <div style="background: rgba(255,255,240,0.05); border-radius: 20px; padding: 1.4rem; margin: 1.8rem 0;">
+      <h4 style="color: #fcd34d; display: flex; gap: 0.5rem;"><i class="fas fa-star"></i> 📚 Aplicaciones para nuestra vida</h4>
+      <ul class="icon-list" style="margin-top: 0.7rem;">
+        <li><i class="fas fa-gem"></i> La fe no elimina las dificultades; nos sostiene.</li>
+        <li><i class="fas fa-gem"></i> No decidas solo por lo que ves; consulta a Dios.</li>
+        <li><i class="fas fa-gem"></i> Dios obra aunque no lo percibas.</li>
+        <li><i class="fas fa-gem"></i> La fe produce obediencia, paciencia y esperanza.</li>
+      </ul>
+      <button class="interactive-btn" id="refreshFaithBtn"><i class="fas fa-sync-alt"></i> Perseverar en fe</button>
+    </div>
+
+    <!-- Reflexión final -->
+    <div style="margin: 1.5rem 0; font-style: italic; border-left: 4px solid #f3c623; padding-left: 1.5rem;">
+      <p>❤️ <strong>Reflexión final:</strong> Caminar por fe significa confiar en Dios cuando el camino parece incierto. Es creer en Su Palabra cuando las circunstancias dicen lo contrario. La fe auténtica descansa en el carácter inmutable de Dios.</p>
+      <p style="margin-top: 0.8rem;">📖 Hebreos 10:37-38 <em>"Mas el justo por la fe vivirá."</em></p>
+    </div>
+
+    <!-- Oración interactiva -->
+    <div class="prayer-box" id="prayerBox">
+      <p><i class="fas fa-hands-praying"></i> 🙏 <strong>Oración</strong></p>
+      <p>Señor, aumenta mi fe para confiar en Ti más allá de lo que mis ojos pueden ver. Ayúdame a caminar en obediencia y descansar en Tus promesas. Que mi vida refleje una fe perseverante, firme y centrada en Cristo, hasta el día en que pueda verte cara a cara. Amén.</p>
+      <button class="interactive-btn" id="amenBtn"><i class="fas fa-heart"></i> Amén 🙌🏿</button>
+    </div>
+
+    <!-- Firma del Pastor -->
+    <div class="signature">
+      <span>✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</span>
+      <span>🫶🏿 Líder del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 🫂👑</span>
+    </div>
+    <div class="footer-note">
+      <i class="fas fa-cross"></i> 777 · Solo por fe
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // 1. Acordeones interactivos (colapsables)
+      const collapsibles = document.querySelectorAll('.collapsible');
+      collapsibles.forEach(coll => {
+        const header = coll.querySelector('.collapsible-header');
+        header.addEventListener('click', function(e) {
+          // Cerrar otros si se desea (opción tipo acordeón único abierto)
+          collapsibles.forEach(item => {
+            if (item !== coll) {
+              item.classList.remove('active');
+            }
+          });
+          // Alternar clase active
+          coll.classList.toggle('active');
+        });
+      });
+
+      // Dejar abierto el primer acordeón por defecto para mostrar interactividad
+      if (collapsibles.length > 0) {
+        collapsibles[0].classList.add('active');
+      }
+
+      // 2. Botón "Perseverar en fe" (interactivo)
+      const refreshBtn = document.getElementById('refreshFaithBtn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', function() {
+          // Efecto visual y mensaje aleatorio de ánimo
+          const messages = [
+            "✨ ¡Dios es fiel! Sigue confiando.",
+            "🕊️ Tu fe está siendo perfeccionada.",
+            "📖 La promesa sigue en pie.",
+            "🔥 No te rindas; Él pelea por ti.",
+            "🛡️ Escudo es Dios a los que esperan en Él."
+          ];
+          const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+          
+          // Mostrar notificación flotante temporal
+          showToast(randomMsg);
+          
+          // Pequeña animación en el versículo principal
+          const mainVerse = document.getElementById('mainVerse');
+          if (mainVerse) {
+            mainVerse.style.transition = '0.2s';
+            mainVerse.style.transform = 'scale(1.02)';
+            mainVerse.style.boxShadow = '0 0 30px #f3c623';
+            setTimeout(() => {
+              mainVerse.style.transform = 'scale(1)';
+              mainVerse.style.boxShadow = '0 10px 25px -10px rgba(0,0,0,0.6)';
+            }, 300);
+          }
+        });
+      }
+
+      // 3. Botón "Amén" en oración
+      const amenBtn = document.getElementById('amenBtn');
+      if (amenBtn) {
+        amenBtn.addEventListener('click', function() {
+          const prayerBox = document.getElementById('prayerBox');
+          // Cambiar temporalmente estilo y mostrar confirmación
+          amenBtn.innerHTML = '<i class="fas fa-check-circle"></i> ¡Amén! 🙏🏿';
+          amenBtn.disabled = true;
+          amenBtn.style.opacity = '0.8';
+          
+          if (prayerBox) {
+            prayerBox.style.transition = '0.3s';
+            prayerBox.style.background = 'rgba(212, 175, 55, 0.15)';
+            prayerBox.style.borderColor = '#fbbf24';
+          }
+          
+          showToast('🙌🏿 Oración elevada. Dios te escucha.');
+          
+          setTimeout(() => {
+            amenBtn.innerHTML = '<i class="fas fa-heart"></i> Amén 🙌🏿';
+            amenBtn.disabled = false;
+            amenBtn.style.opacity = '1';
+            if (prayerBox) {
+              prayerBox.style.background = 'rgba(212, 175, 55, 0.08)';
+            }
+          }, 2500);
+        });
+      }
+
+      // Función para mostrar toast minimalista
+      function showToast(text) {
+        // Eliminar toast previo si existe
+        const existingToast = document.querySelector('.faith-toast');
+        if (existingToast) existingToast.remove();
+        
+        const toast = document.createElement('div');
+        toast.className = 'faith-toast';
+        toast.textContent = text;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.background = '#0f172a';
+        toast.style.color = '#fcd34d';
+        toast.style.padding = '0.9rem 2rem';
+        toast.style.borderRadius = '50px';
+        toast.style.border = '1px solid #f3c623';
+        toast.style.fontWeight = '600';
+        toast.style.boxShadow = '0 15px 30px rgba(0,0,0,0.7)';
+        toast.style.zIndex = '9999';
+        toast.style.backdropFilter = 'blur(10px)';
+        toast.style.letterSpacing = '0.5px';
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.5s';
+          setTimeout(() => toast.remove(), 600);
+        }, 2200);
+      }
+
+      // 4. Interacción extra: click en versículo principal muestra detalle
+      const mainVerseElement = document.getElementById('mainVerse');
+      if (mainVerseElement) {
+        mainVerseElement.addEventListener('click', () => {
+          showToast('📖 πίστις (pístis) · Andamos por fe, no por vista.');
+        });
+        mainVerseElement.style.cursor = 'pointer';
+      }
+    })();
+  </script>
+</body>
+</html>
